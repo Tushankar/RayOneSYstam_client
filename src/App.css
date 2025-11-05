@@ -1,0 +1,145 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+h1 {
+  color: #0366d6;
+}
+/* Hide scrollbar utility class */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* Override browser autofill so custom input background colors are preserved */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #292929 inset !important;
+  box-shadow: 0 0 0px 1000px #292929 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Focused autofill state */
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #292929 inset !important;
+  box-shadow: 0 0 0px 1000px #292929 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Firefox autofill */
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill {
+  box-shadow: 0 0 0px 1000px #292929 inset !important;
+  -moz-text-fill-color: #ffffff !important;
+}
+
+/* Reusable class for dark-styled inputs */
+.dark-input {
+  background-color: #292929;
+  color: #ffffff;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+  border: 0;
+}
+
+/* Hide autofill / credential manager icons/buttons (Chrome / Chromium-based browsers) */
+.dark-input::-webkit-credentials-auto-fill-button,
+.dark-input::-webkit-autofill-button,
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-autofill-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+/* Extra defensive rule: some browsers add decoration containers — ensure no extra decoration shows */
+.dark-input::-webkit-textfield-decoration-container {
+  display: none !important;
+}
+
+/* Google Translate Styling */
+.goog-te-banner-frame { display: none !important; }
+.goog-te-gadget { font-size: 0 !important; }
+.goog-te-combo { display: none !important; }
+#google_translate_element { display: none !important; }
+body { top: 0 !important; }
+
+/* Animated underline for navbar text links */
+.nav-underline {
+  position: relative;
+  display: inline-block;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #ffb547, #ff5a3c);
+  transition: width 320ms cubic-bezier(.2,.9,.2,1);
+  border-radius: 2px;
+}
+.nav-underline:hover::after,
+.nav-underline:focus::after {
+  width: 100%;
+}
+
+/* Slight spacing so underline doesn't overlap tall text */
+.nav-underline { padding-bottom: 6px; }
+
+/* Footer hover color change */
+.footer-hover-root {
+  color: inherit;
+}
+/* Apply color change only to elements with .footer-hoverable when they are hovered */
+.footer-hoverable {
+  transition: color 180ms ease-in-out, fill 180ms ease-in-out, background-color 180ms ease-in-out;
+}
+.footer-hoverable:hover {
+  color: #76A13D !important;
+}
+/* Ensure svg icons that use currentColor update when their parent element is hovered */
+.footer-hoverable:hover svg { color: #76A13D; fill: currentColor; }
+/* Change underline/decoration color when footer-hoverable elements are hovered */
+.footer-hoverable:hover {
+  /* For browsers that support it */
+  text-decoration-color: #76A13D !important;
+}
+/* If the element uses the .nav-underline animated ::after, change its background */
+.footer-hoverable.nav-underline::after,
+.footer-hoverable.nav-underline:hover::after,
+.footer-hoverable.nav-underline:focus::after {
+  background: #76A13D !important;
+}
+/* Exclude logo images inside the footer (keep their existing look) */
+.footer-hover-root .w-8 img,
+.footer-hover-root .w-8 svg {
+  color: initial !important;
+  fill: initial !important;
+}
