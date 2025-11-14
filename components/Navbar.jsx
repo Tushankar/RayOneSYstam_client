@@ -9,7 +9,11 @@ const Navbar = ({ scrollOrNavigate }) => {
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 text-white"
-      style={{ backgroundColor: "#76A13D", width: "100vw", overflowX: "hidden" }}
+      style={{
+        backgroundColor: "#76A13D",
+        width: "100vw",
+        overflowX: "hidden",
+      }}
     >
       {/* Background Grid Pattern */}
       <div className="absolute inset-0">
@@ -34,7 +38,10 @@ const Navbar = ({ scrollOrNavigate }) => {
       </div>
 
       {/* Navigation Content */}
-      <nav className="relative z-10 flex items-center justify-between px-2 sm:px-4 md:px-6 py-3 sm:py-4 lg:px-12" style={{ maxWidth: "100vw", overflowX: "hidden" }}>
+      <nav
+        className="relative z-10 flex items-center justify-between px-2 sm:px-4 md:px-6 py-3 sm:py-4 lg:px-12"
+        style={{ maxWidth: "100vw", overflowX: "hidden" }}
+      >
         <div
           className="flex items-center space-x-0 cursor-pointer"
           onClick={() => scrollOrNavigate("hero")}
@@ -96,6 +103,20 @@ const Navbar = ({ scrollOrNavigate }) => {
           >
             Book Consultation
           </span>
+          <button
+            onClick={() =>
+              window.open(
+                "https://retailer-wholesaler-website.netlify.app/",
+                "_blank"
+              )
+            }
+            className="items-center justify-center whitespace-nowrap rounded-md text-xs xl:text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 cursor-pointer bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 hover:scale-105 active:scale-95 px-3 xl:px-4 py-0.5 xl:py-1 inline-flex w-auto shadow-2xl hover:shadow-orange-400/25"
+            style={{ minWidth: 80, border: "2px solid white" }}
+          >
+            <span className="text-white font-extrabold text-sm tracking-wide drop-shadow-lg">
+              Retail Store
+            </span>
+          </button>
         </div>
 
         <div className="flex items-center space-x-1 sm:space-x-2 lg:space-x-4">
@@ -103,12 +124,6 @@ const Navbar = ({ scrollOrNavigate }) => {
 
           <button
             onClick={() => navigate("/login")}
-            className="hidden lg:block text-gray-200 font-extrabold hover:text-orange-400 transition-colors transform transition-transform duration-200 ease-out hover:scale-105 text-sm xl:text-base tracking-wide drop-shadow-lg"
-          >
-            Sign In
-          </button>
-          <button
-            onClick={() => navigate("/signup")}
             className="hidden lg:block items-center justify-center whitespace-nowrap rounded-md text-xs xl:text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 cursor-pointer bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 hover:scale-105 active:scale-95 px-3 xl:px-4 py-0.5 xl:py-1 inline-flex w-auto shadow-2xl hover:shadow-orange-500/25"
             style={{ minWidth: 80, border: "2px solid rgba(255,255,255,0.08)" }}
           >
@@ -146,7 +161,10 @@ const Navbar = ({ scrollOrNavigate }) => {
 
       {/* Mobile menu overlay */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-black/95" style={{ minWidth: "100vw" }}>
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-black/95"
+          style={{ minWidth: "100vw" }}
+        >
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-3 sm:p-4">
               <div
@@ -241,6 +259,21 @@ const Navbar = ({ scrollOrNavigate }) => {
               >
                 Book Consultation
               </button>
+              <button
+                onClick={() => {
+                  window.open(
+                    "https://retailer-wholesaler-website.netlify.app/",
+                    "_blank"
+                  );
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-all duration-300 cursor-pointer bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 px-4 py-2 inline-flex shadow-2xl hover:shadow-orange-400/25"
+                style={{ border: "2px solid white" }}
+              >
+                <span className="text-white font-extrabold text-sm tracking-wide drop-shadow-lg">
+                  Retail Store
+                </span>
+              </button>
             </nav>
             <div className="p-3 sm:p-4 space-y-3 sm:space-y-4 border-t border-gray-800">
               <div className="flex justify-center py-1 sm:py-2">
@@ -250,15 +283,6 @@ const Navbar = ({ scrollOrNavigate }) => {
               <button
                 onClick={() => {
                   navigate("/login");
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left text-white hover:text-orange-400 text-lg font-extrabold tracking-wide drop-shadow-lg py-2 transition-colors"
-              >
-                Sign In
-              </button>
-              <button
-                onClick={() => {
-                  navigate("/signup");
                   setMobileMenuOpen(false);
                 }}
                 className="w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-all duration-300 cursor-pointer bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-4 py-1 inline-flex w-auto shadow-2xl hover:shadow-orange-500/25"
