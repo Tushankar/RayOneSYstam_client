@@ -40,23 +40,6 @@ export default function ContactUs() {
   });
   const [loading, setLoading] = useState(false);
   const [submitMessage, setSubmitMessage] = useState(null);
-  const [csrfToken, setCsrfToken] = useState(null);
-
-  // Get CSRF token on component mount
-  useEffect(() => {
-    const fetchCsrfToken = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/csrf-token`, {
-          credentials: "same-origin",
-        });
-        const data = await response.json();
-        setCsrfToken(data.token);
-      } catch (error) {
-        console.warn("CSRF token fetch failed:", error);
-      }
-    };
-    fetchCsrfToken();
-  }, []);
 
   // Ensure the page is scrolled to top when this route mounts. This makes
   // navigating to /contact always show the top of the form instead of
@@ -92,7 +75,6 @@ export default function ContactUs() {
         headers: {
           "Content-Type": "application/json",
           "X-Requested-With": "XMLHttpRequest",
-          ...(csrfToken && { "X-CSRF-Token": csrfToken }),
         },
         credentials: "same-origin",
         body: JSON.stringify(form),
