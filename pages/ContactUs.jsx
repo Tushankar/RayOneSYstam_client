@@ -74,7 +74,6 @@ export default function ContactUs() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Requested-With": "XMLHttpRequest",
         },
         credentials: "same-origin",
         body: JSON.stringify(form),
